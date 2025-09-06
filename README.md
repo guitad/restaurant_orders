@@ -7,6 +7,7 @@ Welcome to my Restaurant Order Analysis Portfolio Project! In this project, I an
 #### [SQL queries report](report/query_report.pdf)
 
 ## Project structure
+```
 restaurant_order_analysis
  ┣ query
  ┃ ┣ create_restaurant_db.sql <-- DB creation
@@ -18,6 +19,7 @@ restaurant_order_analysis
  ┃ ┗ query_report.pdf
  ┣ LICENSE
  ┗ README.md <-- README for this project
+```
 ***
 **Data source**
 
