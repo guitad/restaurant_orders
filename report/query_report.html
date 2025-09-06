@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+        <html>
+        <head>
+            <meta charset="UTF-8">
+            <title>&#x1f35d; Restaurant order analysis</title>
+            <style>
+/* From extension vscode.github */
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.vscode-dark img[src$=\#gh-light-mode-only],
+.vscode-light img[src$=\#gh-dark-mode-only],
+.vscode-high-contrast:not(.vscode-high-contrast-light) img[src$=\#gh-light-mode-only],
+.vscode-high-contrast-light img[src$=\#gh-dark-mode-only] {
+	display: none;
+}
+
+</style>
+            
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/markdown.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Microsoft/vscode/extensions/markdown-language-features/media/highlight.css">
+<style>
+            body {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe WPC', 'Segoe UI', system-ui, 'Ubuntu', 'Droid Sans', sans-serif;
+                font-size: 14px;
+                line-height: 1.6;
+            }
+        </style>
+        <style>
+.task-list-item {
+    list-style-type: none;
+}
+
+.task-list-item-checkbox {
+    margin-left: -20px;
+    vertical-align: middle;
+    pointer-events: none;
+}
+</style>
+<style>
+:root {
+  --color-note: #0969da;
+  --color-tip: #1a7f37;
+  --color-warning: #9a6700;
+  --color-severe: #bc4c00;
+  --color-caution: #d1242f;
+  --color-important: #8250df;
+}
+
+</style>
+<style>
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-note: #2f81f7;
+    --color-tip: #3fb950;
+    --color-warning: #d29922;
+    --color-severe: #db6d28;
+    --color-caution: #f85149;
+    --color-important: #a371f7;
+  }
+}
+
+</style>
+<style>
+.markdown-alert {
+  padding: 0.5rem 1rem;
+  margin-bottom: 16px;
+  color: inherit;
+  border-left: .25em solid #888;
+}
+
+.markdown-alert>:first-child {
+  margin-top: 0
+}
+
+.markdown-alert>:last-child {
+  margin-bottom: 0
+}
+
+.markdown-alert .markdown-alert-title {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  line-height: 1
+}
+
+.markdown-alert .markdown-alert-title .octicon {
+  margin-right: 0.5rem;
+  display: inline-block;
+  overflow: visible !important;
+  vertical-align: text-bottom;
+  fill: currentColor;
+}
+
+.markdown-alert.markdown-alert-note {
+  border-left-color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-note .markdown-alert-title {
+  color: var(--color-note);
+}
+
+.markdown-alert.markdown-alert-important {
+  border-left-color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-important .markdown-alert-title {
+  color: var(--color-important);
+}
+
+.markdown-alert.markdown-alert-warning {
+  border-left-color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-warning .markdown-alert-title {
+  color: var(--color-warning);
+}
+
+.markdown-alert.markdown-alert-tip {
+  border-left-color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-tip .markdown-alert-title {
+  color: var(--color-tip);
+}
+
+.markdown-alert.markdown-alert-caution {
+  border-left-color: var(--color-caution);
+}
+
+.markdown-alert.markdown-alert-caution .markdown-alert-title {
+  color: var(--color-caution);
+}
+
+</style>
+        
+        </head>
+        <body class="vscode-body vscode-light">
+            <h1 id="-restaurant-order-analysis">🍝 Restaurant order analysis</h1>
+<h2 id="-1-explore-the-items-table">📌 1. Explore the items table</h2>
+<h3 id="11-view-the-menu-table">1.1. View the menu table</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> menu_items;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\menu_items_table.png" alt="menu items table"></p>
+<hr>
+<h3 id="12-how-many-items-are-there-on-the-menu">1.2. How many items are there on the menu?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> menu_items;
+</code></pre>
+<p>There are 32 items on the menu.</p>
+<hr>
+<h3 id="13-what-are-the-least-and-most-expensive-menu-items">1.3. What are the least and most expensive menu items?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> item_name, price <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> price <span class="hljs-keyword">DESC</span>;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\least_expensive_items.png" alt="least expensive items">
+<img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\most_expensive_items.png" alt="most expensive items"></p>
+<hr>
+<h3 id="14-how-many-italian-dishes-are-on-the-menu">1.4. How many italian dishes are on the menu?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">WHERE</span> category <span class="hljs-operator">=</span> &quot;Italian&quot;;
+</code></pre>
+<p>There are 9 italian dishes on the menu.</p>
+<hr>
+<h3 id="15-what-are-the-most-and-least-expensive-italian-dishes">1.5. What are the most and least expensive Italian dishes?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> item_name, price <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">WHERE</span> category <span class="hljs-operator">=</span> &quot;Italian&quot;
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> price <span class="hljs-keyword">DESC</span>;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\most&amp;least_expensive_it_dishes.png" alt="most and least expensive italian dishes"></p>
+<hr>
+<h3 id="16-how-many-dishes-are-in-each-category">1.6. How many dishes are in each category?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> category, <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> item_count <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> category;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\numb_dishes_per_category.png" alt="number of dishes per category"></p>
+<hr>
+<h3 id="17-what-is-the-average-dish-price-within-each-category">1.7. What is the average dish price within each category?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> category, <span class="hljs-built_in">AVG</span>(price) <span class="hljs-keyword">AS</span> avg_price <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> category;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\avg_dish_price_per_category.png" alt="average dish price per category"></p>
+<hr>
+<h2 id="-2-explore-the-orders-table">📌 2. Explore the orders table</h2>
+<h3 id="21-view-the-order_details-table">2.1. View the order_details table</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> order_details;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\order_details_table.png" alt="order details table"></p>
+<hr>
+<h3 id="22-what-is-the-date-range-of-the-table">2.2. What is the date range of the table?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">MAX</span>(order_date), <span class="hljs-built_in">MIN</span>(order_date) <span class="hljs-keyword">FROM</span> order_details;
+</code></pre>
+<p>The minimum order date is 2023-01-01 and the maximum is 2023-03-31.</p>
+<hr>
+<h3 id="23-how-many-items-were-ordered-within-this-date-range">2.3. How many items were ordered within this date range?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">AS</span> total_count <span class="hljs-keyword">FROM</span> order_details;
+</code></pre>
+<p>12234 items were ordered  within this date range.</p>
+<hr>
+<h3 id="24-how-many-orders-were-made-within-this-date-range">2.4. How many orders were made within this date range?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-keyword">DISTINCT</span>(order_id)) <span class="hljs-keyword">FROM</span> order_details;
+</code></pre>
+<p>5370 orders were made within this date range.</p>
+<hr>
+<h3 id="25-which-orders-had-the-most-numbers-of-items">2.5. Which orders had the most numbers of items?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> order_id, <span class="hljs-built_in">COUNT</span>(item_id) <span class="hljs-keyword">AS</span> count <span class="hljs-keyword">FROM</span> order_details
+	<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> order_id
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> count <span class="hljs-keyword">DESC</span>
+    LIMIT <span class="hljs-number">20</span>;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\orders_most_numb_items.png" alt="orders with the most number of items"></p>
+<hr>
+<h3 id="26-how-many-orders-had-more-than-12-items">2.6. How many orders had more than 12 items?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-built_in">COUNT</span>(<span class="hljs-operator">*</span>) <span class="hljs-keyword">FROM</span>
+	(<span class="hljs-keyword">SELECT</span> order_id, <span class="hljs-built_in">COUNT</span>(item_id) <span class="hljs-keyword">AS</span> count <span class="hljs-keyword">FROM</span> order_details
+		<span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> order_id
+		<span class="hljs-keyword">HAVING</span> count <span class="hljs-operator">&gt;</span> <span class="hljs-number">12</span>) <span class="hljs-keyword">AS</span> num_orders;
+</code></pre>
+<p>20 orders had more than 12 items.</p>
+<hr>
+<h2 id="-3-analyze-customer-behavior">📌 3. Analyze customer behavior</h2>
+<h3 id="31-combine-menu_items-and-orders_details">3.1. Combine menu_items and orders_details</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> <span class="hljs-operator">*</span> <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">RIGHT</span> <span class="hljs-keyword">JOIN</span> order_details <span class="hljs-keyword">ON</span> item_id <span class="hljs-operator">=</span> menu_item_id
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> order_date;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\combined_tables.png" alt="combined table"></p>
+<hr>
+<h3 id="32-what-are-the-least-and-most-ordered-items-what-categories-were-they-in">3.2. What are the least and most ordered items? What categories were they in?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> item_id, item_name, category, <span class="hljs-built_in">COUNT</span>(order_details_id) <span class="hljs-keyword">AS</span> num_items_ordered <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">RIGHT</span> <span class="hljs-keyword">JOIN</span> order_details <span class="hljs-keyword">ON</span> item_id <span class="hljs-operator">=</span> menu_item_id
+    <span class="hljs-keyword">WHERE</span> item_id <span class="hljs-keyword">IS</span> <span class="hljs-keyword">NOT</span> <span class="hljs-keyword">NULL</span>
+    <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> item_id
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> num_items_ordered <span class="hljs-keyword">DESC</span>;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\most_ordered_items.png" alt="most ordered items">
+<img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\least_ordered_items.png" alt="least ordered items"></p>
+<hr>
+<h3 id="33-what-were-the-top-5-orders-that-spent-the-most-money">3.3. What were the top 5 orders that spent the most money?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> order_id, <span class="hljs-built_in">SUM</span>(price) <span class="hljs-keyword">AS</span> total <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">RIGHT</span> <span class="hljs-keyword">JOIN</span> order_details <span class="hljs-keyword">ON</span> item_id <span class="hljs-operator">=</span> menu_item_id
+    <span class="hljs-keyword">GROUP</span> <span class="hljs-keyword">BY</span> order_id
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> total <span class="hljs-keyword">DESC</span>
+    LIMIT <span class="hljs-number">5</span>;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\top5_most_money.png" alt="top 5 orders that spent the most money"></p>
+<hr>
+<h3 id="34-view-the-details-of-the-highest-spend-order-which-specific-items-were-purchased">3.4. View the details of the highest spend order. Which specific items were purchased?</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> item_name, category, price <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">RIGHT</span> <span class="hljs-keyword">JOIN</span> order_details <span class="hljs-keyword">ON</span> item_id <span class="hljs-operator">=</span> menu_item_id
+    <span class="hljs-keyword">WHERE</span> order_id <span class="hljs-operator">=</span> <span class="hljs-number">440</span>;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\details_highest_spend_order.png" alt="details highest spend order"></p>
+<hr>
+<h3 id="35-view-the-details-of-the-top-5-highest-spend-orders">3.5. View the details of the top 5 highest spend orders</h3>
+<pre><code class="language-sql"><span class="hljs-keyword">SELECT</span> order_id, category, price <span class="hljs-keyword">FROM</span> menu_items
+	<span class="hljs-keyword">RIGHT</span> <span class="hljs-keyword">JOIN</span> order_details <span class="hljs-keyword">ON</span> item_id <span class="hljs-operator">=</span> menu_item_id
+    <span class="hljs-keyword">WHERE</span> order_id <span class="hljs-keyword">IN</span> (<span class="hljs-number">440</span>, <span class="hljs-number">2075</span>, <span class="hljs-number">1957</span>, <span class="hljs-number">330</span>, <span class="hljs-number">2675</span>)
+    <span class="hljs-keyword">ORDER</span> <span class="hljs-keyword">BY</span> order_date;
+</code></pre>
+<p><img src="file:///c:\Users\Guillaume\Documents\restaurant_orders\report\assets\details_top5.png" alt="top 5 details"></p>
+
+            
+            
+        </body>
+        </html>
