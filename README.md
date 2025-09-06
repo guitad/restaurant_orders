@@ -1,4 +1,4 @@
-# Restaurant orders analysis
+# Restaurant order analysis
 ![MySQL](https://img.shields.io/badge/mySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white&logoSize=auto)
 
 Welcome to my Restaurant Order Analysis Portfolio Project! In this project, I analyze order data to identify the most and least popular menu items and types of cuisine.
